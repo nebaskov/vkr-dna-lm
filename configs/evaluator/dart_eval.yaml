@@ -1,0 +1,11 @@
+_target_: evaluators.dart_eval.Evaluator
+data_dir: ${shared:benchmarks/dart_eval}
+task_names: null
+# max_samples caps elements/motifs/variants (tasks 1/2/5) and probe-set
+# sequences (tasks 3/4) to bound runtime. null keeps each task's own default
+# (Task 2 scores 50 motifs; Tasks 3/4 probe 2000 sequences per split).
+max_samples: null
+# chromosomes restricts the coordinate-based tasks (1/2/5) to a subset of
+# chromosomes — a fast-eval knob, e.g. ["chr21", "chr22"]. null = all.
+# The h5-packaged supervised tasks (3/4) ignore it.
+chromosomes: null

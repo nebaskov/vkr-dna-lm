@@ -1,0 +1,19 @@
+# @package _global_
+
+defaults:
+  - /evaluator: genomic_benchmarks
+  - override /trainer: finetune
+
+mode: finetune
+
+# Pretrained checkpoint to fine-tune from. null → auto-pick latest pretrain
+# for this model (same resolution rules as `make eval`).
+checkpoint: null
+# Skip the FT-time vs. pretrain-time model-arch compatibility check.
+eval_skip_compat_check: false
+
+# Per-task FT writes:
+#   <out_dir>/checkpoints/best_<task>.pt   (head + FT'd backbone, with finetune block)
+#   <out_dir>/tasks/<task>/...             (inner per-task train logs / val ckpts)
+#   <out_dir>/eval_results.json            (aggregated test-set metrics)
+# `<out_dir>` is `outputs/runs/ft_<run_id>` derived from cfg.run_id.

@@ -1,0 +1,18 @@
+_target_: trainers.finetune.Trainer
+# Schiff 2024 -- Caduceus per-task full FT hyperparams (schiff2024caduceus)
+max_epochs: 3
+batch_size: 32
+learning_rate: 1.0e-5
+head_learning_rate: 1.0e-3
+weight_decay: 0.01
+warmup_ratio: 0.06
+max_grad_norm: 1.0
+val_split: 0.1
+early_stop_patience: 2
+early_stop_min_delta: 1.0e-4
+max_seq_length: 1024
+test_batch_size: 32
+use_amp: true
+amp_dtype: bfloat16
+seed: 0
+out_dir: ${root:outputs/runs/ft_${run_id}}

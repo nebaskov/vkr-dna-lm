@@ -1,0 +1,17 @@
+# Sweep manifest for the windowed-DP `window_size` ablation (plan T1.2).
+# Three windowed cells sweep `window_size ∈ {256, 512, 1024}`; the
+# `global_ddp` extra cell pins `use_windowed_ddp=false` for a head-to-head
+# global-DP comparison at the same `seq=8192`. The global cell has no
+# `window_size` value because the windowed branch is bypassed.
+name: window_size
+base_overrides:
+  - "+experiment=ablation_window_size"
+axes:
+  model.tokenizer.window_size: [256, 512, 1024]
+seeds: [42]
+mode: cross
+extra_cells:
+  - tag: global_ddp__seed42
+    overrides:
+      - "model.tokenizer.use_windowed_ddp=false"
+      - "seed=42"

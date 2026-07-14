@@ -1,0 +1,26 @@
+_target_: models.cif.Model
+
+# conv encoder + CIF (~19M)
+d_model: 512
+conv_kernel: 5
+conv_dilations: [1, 2, 4, 8, 16, 32, 1, 2, 4, 8]
+cif_target_factor: 4.0
+cif_eps: 0.001
+
+# GPT backbone (~50M) — same architecture as recursive model
+d_backbone: 512
+n_layer: 16
+n_head: 16
+block_size: 1024
+dropout: 0.1
+
+# decoder (~5M)
+decoder_conv_layers: 4
+decoder_conv_kernel: 5
+
+# losses
+lambda_comp: 0.01
+lambda_qty: 1.0
+
+tokenizer:
+  _target_: models.cif.Tokenizer

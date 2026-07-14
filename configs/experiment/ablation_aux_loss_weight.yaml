@@ -1,0 +1,21 @@
+# @package _global_
+# Baseline config for the `trainer.aux_loss_weight` ablation.
+#
+# The aux loss is a self-consistency BCE between merge scores and the DP
+# selection (models/recursive/model.py `_aux_loss`). After the STE fix
+# (REVISION.md §STE), the LM cross-entropy already flows gradient into
+# `MergeScore` through the straight-through gate, so REVISION notes the
+# aux loss "may stay at 0" — the trainer default was lowered to 0.0
+# accordingly. The pretrained 2026-05-22 run still used 0.5 (legacy
+# config); this sweep validates the claim end-to-end.
+#
+# Sweep is owned by configs/sweeps/aux_loss_weight.yaml. Baseline alone:
+#   uv run python main.py +experiment=ablation_aux_loss_weight
+
+defaults:
+  - override /model: recursive
+  - override /data: chm13
+  - override /mode: train
+
+trainer:
+  max_iters: 15000

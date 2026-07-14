@@ -1,0 +1,28 @@
+# @package _global_
+# Baseline config for the windowed-DP `window_size` ablation (plan T1.2).
+#
+# The recursive tokenizer's DP merge-selection runs in windows of
+# `window_size` to bound memory (helpers.py `ddp_windowed_batch`). Pairs
+# straddling a window boundary cannot be merged, so token boundaries
+# inherit a grid artefact at multiples of `window_size`
+# (models/recursive/REVISION.md §B2).
+#
+# Sweep is owned by configs/sweeps/window_size.yaml — three windowed
+# cells {256, 512, 1024} plus a global-DP extra cell that pins
+# `use_windowed_ddp=false` to test whether the artefact hurts pretrain
+# quality. Baseline alone:
+#   uv run python main.py +experiment=ablation_window_size
+
+defaults:
+  - override /model: recursive
+  - override /data: chm13
+  - override /mode: train
+
+model:
+  tokenizer:
+    window_size: 1024
+    use_windowed_ddp: true
+
+# Plan calls for 15k iters per ablation cell (thesis sec:ablations-plan).
+trainer:
+  max_iters: 15000

@@ -1,0 +1,39 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Single output root (per AGENTS.md)
+/outputs
+
+# Legacy output dirs (clean these up — should not exist after refactor)
+/mlruns
+/out
+
+# Tooling caches
+.mypy_cache
+.ruff_cache
+.pytest_cache
+.coverage
+htmlcov/
+coverage.xml
+.quarto/
+
+.env
+.DS_Store
+
+# Local scratch (benchmark directory dumps, etc.)
+/tree_benchmarks.txt
+
+# editors and local settings
+.claude/
+.cursor/
+.vscode/
+
+tmp/

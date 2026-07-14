@@ -1,0 +1,7 @@
+name: max_levels
+base_overrides:
+  - "+experiment=ablation_max_levels"
+axes:
+  model.tokenizer.max_levels_override: [3, 6, 9]
+seeds: [42]
+mode: cross

@@ -1,0 +1,9 @@
+# (d_tok, d_backbone) pairing encoded as a named-preset axis. Hydra's
+# basic sweeper would otherwise take the cartesian product; here the
+# axis values are model-config names that fix both knobs together.
+name: d_tok
+base_overrides: []
+axes:
+  model: [recursive_small, recursive, recursive_large]
+seeds: [42]
+mode: cross

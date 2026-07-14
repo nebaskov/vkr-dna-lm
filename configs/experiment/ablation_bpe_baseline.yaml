@@ -1,0 +1,27 @@
+# @package _global_
+# Defense-table A2 baseline: BPE-Transformer on CHM13.
+#
+# Matches the recursive model's parameter budget (~38M) and step count
+# (15000 iters) so the resulting AUROC/BPN are comparable on the same
+# corpus. Sub-token vocab=1024 follows GENA-LM (zvyaginGENALM2024).
+#
+# Block size 8192 to admit the same raw nt window as recursive
+# (data.seq_length=8192). BPE-1024 averages ~5 bp/token so the sequence
+# fits well below the positional table.
+#
+# Run:
+#   uv run python main.py +experiment=ablation_bpe_baseline
+
+defaults:
+  - override /model: bpe
+  - override /data: chm13
+  - override /mode: train
+
+model:
+  block_size: 8192
+  n_layer: 12
+  n_head: 16
+  n_embd: 512
+
+trainer:
+  max_iters: 15000

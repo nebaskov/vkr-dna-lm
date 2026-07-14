@@ -1,0 +1,24 @@
+# @package _global_
+# Baseline config for the STE merge-gate `gate_temperature` ablation.
+#
+# `gate_temperature` controls the sharpness of the sigmoid through which the
+# LM cross-entropy gradient reaches `MergeScore` via the straight-through
+# estimator — Bengio 2013 -- Estimating or Propagating Gradients Through
+# Stochastic Neurons (bengio2013estimating); see models/recursive/REVISION.md
+# §STE. Lower T → sharper sigmoid → larger scorer gradients (and more
+# `gnorm` spikes); higher T → smoother gate but weaker signal.
+#
+# Motivation: the 2026-05-22 pretrain logged `gnorm` spikes up to ~74 at
+# the default T=1.0 — this sweep tests whether softening the gate damps
+# those without sacrificing scorer signal.
+#
+# Sweep is owned by configs/sweeps/gate_temperature.yaml. Baseline alone:
+#   uv run python main.py +experiment=ablation_gate_temperature
+
+defaults:
+  - override /model: recursive
+  - override /data: chm13
+  - override /mode: train
+
+trainer:
+  max_iters: 15000

@@ -1,0 +1,18 @@
+# @package _global_
+# Baseline config for the span-length-embedding ablation (plan T2.1).
+#
+# `tokenizer.use_length_embed`: when true (default) a learned embedding of
+# `ends - starts + 1` is added to each token's representation before the
+# backbone (helpers.py `SpanPositionalEncoding`); when false, span length
+# is only implicit in the merge pattern. Tests whether the explicit signal
+# helps the backbone disambiguate fine vs coarse tokens.
+#
+# Sweep is owned by configs/sweeps/length_embed.yaml.
+
+defaults:
+  - override /model: recursive
+  - override /data: chm13
+  - override /mode: train
+
+trainer:
+  max_iters: 15000

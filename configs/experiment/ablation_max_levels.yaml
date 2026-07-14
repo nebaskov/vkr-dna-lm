@@ -1,0 +1,28 @@
+# @package _global_
+# Baseline config for the recursion-depth ablation (plan T2.3).
+#
+# `tokenizer.max_levels_override`: when set, the tokenizer runs *exactly*
+# this many merge levels, ignoring both `_num_levels(seq_len)` and the
+# `n_cur <= target_tokens` early exit. Cells with fewer levels will
+# under-compress (final n_tokens > target_tokens), so `model.max_len` is
+# bumped to 2048 to keep the backbone's positional table large enough for
+# the worst case (3 levels × 0.7 merge ratio over 8192 bp ≈ 2810 tokens).
+# Each cell logs `info["n_tokens"]` to MLflow so the analysis can separate
+# the depth effect from the compression effect.
+#
+# Sweep is owned by configs/sweeps/max_levels.yaml.
+
+defaults:
+  - override /model: recursive
+  - override /data: chm13
+  - override /mode: train
+
+model:
+  max_len: 4096
+  tokenizer:
+    max_len: 4096
+    target_tokens: 1024
+    max_levels_override: 6
+
+trainer:
+  max_iters: 15000

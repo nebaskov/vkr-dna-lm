@@ -1,0 +1,25 @@
+# @package _global_
+# Baseline config for the merge-operator ablation (plan T1.3).
+#
+# `tokenizer.merge_kind` selects the operator that produces the merged
+# token embedding from a candidate adjacent pair:
+#
+#   - "linear" (current default): single Linear(2·d_tok, d_tok) over
+#     [x_i; x_{i+1}].
+#   - "mlp_hadamard": legacy v1 two-layer MLP with GELU over
+#     [x_i; x_{i+1}; x_i ⊙ x_{i+1}].
+#
+# The MLP variant has roughly 2× the merge-op parameter count; this
+# ablation asks whether that capacity buys quality.
+#
+# Sweep is owned by configs/sweeps/merge_kind.yaml. Baseline alone:
+#   uv run python main.py +experiment=ablation_merge_kind
+
+defaults:
+  - override /model: recursive
+  - override /data: chm13
+  - override /mode: train
+
+# Plan calls for 15k iters per ablation cell (thesis sec:ablations-plan).
+trainer:
+  max_iters: 15000

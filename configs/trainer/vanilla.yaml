@@ -1,0 +1,21 @@
+_target_: trainers.vanilla.Trainer
+max_iters: 200000
+learning_rate: 3.0e-4
+weight_decay: 0.1
+warmup_iters: 2000
+min_lr_ratio: 0.1
+grad_accum_steps: 1
+max_grad_norm: 1.0
+eval_interval: 1000
+save_interval: 1000
+log_interval: 100
+use_amp: true
+amp_dtype: bfloat16
+keep_top_k: 3
+# Early stopping (triggers only if cfg.val_split > 0, so a val_loader exists).
+# patience = number of consecutive eval_interval ticks without a min_delta
+# improvement in val/loss before training halts. 0 disables.
+early_stop_patience: 5
+early_stop_min_delta: 1.0e-4
+aux_loss_weight: 0.0
+out_dir: ${root:outputs/runs/vanilla}

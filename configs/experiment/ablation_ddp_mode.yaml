@@ -1,0 +1,28 @@
+# @package _global_
+# Baseline config for the dDP backprop-mode ablation (plan T1.1).
+#
+# `tokenizer.ddp_mode` controls how the LM cross-entropy gradient reaches
+# `MergeScore` through the discrete pair selection:
+#
+#   - "hard_bce": no STE gate; the only gradient path into the scorer is
+#     the optional BCE self-consistency aux loss. Recovers the pre-REVISION
+#     behaviour. Requires `trainer.aux_loss_weight > 0` to learn at all.
+#   - "ste": (current default) Bengio 2013 straight-through estimator —
+#     forward = hard DP pick, backward through `sigmoid(scores)`. Aux loss
+#     optional.
+#   - "soft": continuous sigmoid gate as the merge weight (no STE residual,
+#     no hard topology in the merge value). Topology mask still enforced
+#     via compaction. A simpler relaxation than the full log-semiring
+#     Viterbi (Mensch & Blondel 2018) that would be future work.
+#
+# Sweep is owned by configs/sweeps/ddp_mode.yaml. Baseline alone:
+#   uv run python main.py +experiment=ablation_ddp_mode
+
+defaults:
+  - override /model: recursive
+  - override /data: chm13
+  - override /mode: train
+
+# Plan calls for 15k iters per ablation cell (thesis sec:ablations-plan).
+trainer:
+  max_iters: 15000

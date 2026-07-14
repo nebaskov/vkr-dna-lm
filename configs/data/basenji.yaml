@@ -1,0 +1,8 @@
+_target_: data.basenji.Dataset
+data_dir: ${root:outputs/data/basenji}
+split: train
+seq_length: 1024
+pad_char: N
+fasta_name: hg38.ml.fa
+bed_name: sequences_human.bed
+conservation_path: null  # path to phastCons/phyloP .bw file; null = disabled

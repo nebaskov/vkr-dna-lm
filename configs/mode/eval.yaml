@@ -1,0 +1,12 @@
+# @package _global_
+
+defaults:
+  - /evaluator: genomic_benchmarks
+
+mode: eval
+
+# Checkpoint to evaluate: explicit .pt path, a run dir, or a run_id under
+# outputs/runs/. null → auto-pick the latest run for the chosen model.
+checkpoint: null
+# Skip the eval-time vs. train-time model-config compatibility check.
+eval_skip_compat_check: false

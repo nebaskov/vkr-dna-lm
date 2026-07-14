@@ -1,0 +1,7 @@
+_target_: data.chm13.Dataset
+data_dir: ${root:outputs/data/chm13}
+fasta_paths: null
+seq_length: 8192
+stride: 8192
+pad_short: false
+download_if_missing: true

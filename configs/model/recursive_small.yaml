@@ -1,0 +1,21 @@
+# Small variant of the recursive model used in the (d_tok, d_backbone)
+# paired ablation. Paired so that the tokenizer's W_up projection
+# (Linear(d_tok, d_backbone)) and the backbone's d^2-per-block cost scale
+# together; cross-product sweeps would blow up the parameter budget
+# asymmetrically.
+_target_: models.recursive.Model
+n_layer: 12
+n_head: 16
+d_backbone: 256
+max_len: 1024
+dropout: 0.1
+tokenizer:
+  _target_: models.recursive.Tokenizer
+  vocab_size: 9
+  d_tok: 32
+  d_s: 16
+  max_merge_ratio: 0.30
+  target_tokens: 1024
+  max_len: 1024
+  use_windowed_ddp: true
+  window_size: 1024

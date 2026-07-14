@@ -1,0 +1,71 @@
+# Existing entries — keep these.
+tmp/
+
+.claude/
+.cursor/
+.vscode/
+
+*cache*/
+
+.venv/
+
+tests/
+
+# ---------------------------------------------------------------------------
+# Below: extended exclusions to keep the image lean and reproducible.
+# ---------------------------------------------------------------------------
+
+# VCS / CI metadata.
+.git/
+.gitignore
+.gitattributes
+.github/
+
+# Python build / cache.
+__pycache__/
+*.py[oc]
+*.egg-info/
+build/
+dist/
+wheels/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+.quarto/
+
+# Single output root + legacy variants (per AGENTS.md). Mount as a volume
+# instead of baking results into the image.
+outputs/
+mlruns/
+out/
+
+# Notebooks and editor scratch — not needed inside the training image.
+notebooks/
+*.ipynb_checkpoints/
+
+# Local env / secrets. `.env.shared` is tracked in git for host runs but
+# is NOT shipped inside the image — embedding the Synapse token would
+# leak it to anyone with image pull access. In Nebius Jobs, wire
+# SYNAPSE_AUTH_TOKEN (and friends) via `--env-secret` from MysteryBox;
+# `utils.env.load_env` silently falls through to shell env when
+# `.env.shared` isn't present.
+.env
+.env.*
+.envrc
+.DS_Store
+
+# Documentation and report sources we don't need at runtime.
+*.md
+!README.md
+references.bib
+report/
+
+# Docker artifacts themselves.
+Dockerfile
+.dockerignore
+
+# Local scratch.
+/tree_benchmarks.txt

@@ -1,0 +1,7 @@
+name: masking
+base_overrides:
+  - "+experiment=ablation_masking"
+axes:
+  collator.mask_prob: [0.10, 0.15, 0.30, 0.40]
+seeds: [42]
+mode: cross

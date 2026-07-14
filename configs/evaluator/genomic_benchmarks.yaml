@@ -1,0 +1,10 @@
+_target_: evaluators.genomic_benchmarks.Evaluator
+data_dir: ${shared:benchmarks/genomic_benchmarks}
+max_seq_length: 512
+task_names: null
+# scoring: "single" — one forward per seq, fast, but for a bidirectional MLM
+#   the model copies its input so signal collapses (~0.50-0.58 AUROC).
+# scoring: "masked" — proper masked per-position pseudo-LL (DART-Eval protocol),
+#   ~T/batch_size forwards per seq; use with `max_samples` to bound runtime.
+scoring: single
+max_samples: null

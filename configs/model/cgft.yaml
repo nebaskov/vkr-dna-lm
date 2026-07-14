@@ -1,0 +1,9 @@
+_target_: models.cgft.Model
+d_model: 512
+n_layers_stage_1: 4
+n_heads_stage_1: 4
+n_layers_stage_2: 4
+n_heads_stage_2: 8
+k_max: 512
+tokenizer:
+  _target_: models.cgft.Tokenizer

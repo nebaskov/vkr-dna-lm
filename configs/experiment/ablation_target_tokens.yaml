@@ -1,0 +1,28 @@
+# @package _global_
+# Baseline config for the recursive tokenizer `target_tokens` ablation.
+#
+# `model.max_len` is pinned at 2048 (≥ the largest swept target_tokens) so the
+# backbone's positional embedding always covers the compressed-token axis;
+# the recursive tokenizer compresses the raw bp window down to `target_tokens`
+# via dDP merge picks.
+#
+# Sweeping is owned by configs/sweeps/target_tokens.yaml (consumed by
+# tools/sweep.py) — one Nebius Job per cell. Run baseline alone:
+#   uv run python main.py +experiment=ablation_target_tokens
+
+defaults:
+  - override /model: recursive
+  - override /data: chm13
+  - override /mode: train
+
+model:
+  max_len: 2048
+  tokenizer:
+    max_len: 2048
+    target_tokens: 1024
+
+# Plan calls for 15k iters per ablation cell (thesis sec:ablations-plan,
+# reduced from the 50k pretraining budget). Reproduce winners on the full
+# 5×10⁴ budget.
+trainer:
+  max_iters: 15000

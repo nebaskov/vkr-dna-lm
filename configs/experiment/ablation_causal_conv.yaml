@@ -1,0 +1,17 @@
+# @package _global_
+# Baseline config for the local-contextualizer ablation (plan T2.2).
+#
+# `tokenizer.use_causal_conv`: gates the 5-tap CausalConv1D applied to bp
+# embeddings before they are passed to the scorer. Off cell replaces the
+# conv with Identity to test whether the local context is actually used
+# by the scoring function.
+#
+# Sweep is owned by configs/sweeps/causal_conv.yaml.
+
+defaults:
+  - override /model: recursive
+  - override /data: chm13
+  - override /mode: train
+
+trainer:
+  max_iters: 15000

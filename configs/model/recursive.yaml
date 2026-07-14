@@ -1,0 +1,17 @@
+_target_: models.recursive.Model
+n_layer: 12
+n_head: 16
+d_backbone: 512
+max_len: 1024
+dropout: 0.1
+tokenizer:
+  _target_: models.recursive.Tokenizer
+  vocab_size: 9
+  d_tok: 64
+  d_s: 16
+  max_merge_ratio: 0.30
+  target_tokens: 1024
+  max_len: 1024
+  use_windowed_ddp: true
+  window_size: 1024
+  gate_temperature: 1.0

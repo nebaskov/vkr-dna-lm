@@ -1,0 +1,15 @@
+_target_: trackers.mlflow.Tracker
+# MLFLOW_TRACKING_URI override lets the Nebius MLflow server take over;
+# without it, single-developer local dev keeps the sqlite default.
+tracking_uri: ${oc.env:MLFLOW_TRACKING_URI,sqlite:///${root:outputs/mlflow/db.sqlite}}
+artifact_root: ${oc.env:MLFLOW_ARTIFACT_ROOT,${root:outputs/mlflow/artifacts}}
+experiment: dna-llm
+log_checkpoints: false
+# Tags filterable in the MLflow UI; envs are populated by tools/sweep.py
+# (CELL_TAG / ABLATION_NAME) and the Nebius Job spec (GIT_SHA / IMAGE_DIGEST).
+tags:
+  git_sha: ${oc.env:GIT_SHA,unknown}
+  image_digest: ${oc.env:IMAGE_DIGEST,unknown}
+  seed: ${seed}
+  ablation: ${oc.env:ABLATION_NAME,bare}
+  cell_tag: ${oc.env:CELL_TAG,bare}

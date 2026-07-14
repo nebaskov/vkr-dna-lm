@@ -1,0 +1,7 @@
+name: max_merge_ratio
+base_overrides:
+  - "+experiment=ablation_max_merge_ratio"
+axes:
+  model.tokenizer.max_merge_ratio: [0.15, 0.30, 0.50]
+seeds: [42]
+mode: cross

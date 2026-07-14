@@ -1,0 +1,7 @@
+_target_: evaluators.nt_benchmarks.Evaluator
+data_dir: ${shared:benchmarks/nt_benchmarks}
+# scoring: "single" (fast, weak for MLM) | "masked" (DART-Eval-style per-position).
+# `max_samples` caps the test split per task (random, seed=0) — recommended for
+# masked scoring on NT, since some tasks have 20-50k test seqs.
+scoring: single
+max_samples: null

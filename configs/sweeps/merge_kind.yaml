@@ -1,0 +1,8 @@
+# Sweep manifest for the merge-operator ablation (plan T1.3).
+name: merge_kind
+base_overrides:
+  - "+experiment=ablation_merge_kind"
+axes:
+  model.tokenizer.merge_kind: [linear, mlp_hadamard]
+seeds: [42]
+mode: cross

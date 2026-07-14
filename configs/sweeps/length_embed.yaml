@@ -1,0 +1,7 @@
+name: length_embed
+base_overrides:
+  - "+experiment=ablation_length_embed"
+axes:
+  model.tokenizer.use_length_embed: [true, false]
+seeds: [42]
+mode: cross

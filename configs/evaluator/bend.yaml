@@ -1,0 +1,10 @@
+_target_: evaluators.bend.Evaluator
+data_dir: ${shared:benchmarks/bend}
+task_names: null
+# max_samples bounds runtime per task. For the region-level probe tasks
+# (chromatin_accessibility, ...) and the chunked tasks (gene_finding,
+# enhancer_annotation) it caps regions per train/test split; for variant_effect
+# it caps variants. The probe tasks hold 1-2 M regions — embedding all of them
+# is multi-day — so 2000 keeps a full BEND eval to hours; raise it (or set
+# null) for a paper-scale run.
+max_samples: 2000

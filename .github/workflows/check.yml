@@ -1,0 +1,50 @@
+# CI: ruff + mypy + pytest on every push and PR.
+# Uses `uv` per the project doctrine. Heavy GPU paths are tested as CPU-only
+# smoke (no `--gpus all` on hosted runners).
+name: check
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: install uv
+        uses: astral-sh/setup-uv@v3
+        with:
+          version: "0.5.11"
+          enable-cache: true
+
+      - name: pin python
+        run: uv python install 3.10
+
+      - name: sync deps (runtime + dev)
+        run: uv sync --extra dev --frozen
+
+      - name: ruff format --check
+        run: uv run ruff format --check .
+
+      - name: ruff check
+        run: uv run ruff check .
+
+      - name: mypy strict
+        run: uv run python -m mypy .
+
+      - name: pytest (with coverage gate)
+        run: uv run python -m pytest
+
+      - name: sweep manifests enumerate (smoke)
+        run: |
+          for m in target_tokens max_merge_ratio d_tok masking rc_context; do
+            uv run python tools/sweep.py enumerate "$m"
+          done

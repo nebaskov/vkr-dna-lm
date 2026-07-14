@@ -1,0 +1,32 @@
+defaults:
+  - data: chm13
+  - dataloader: default
+  - model: char
+  - trainer: vanilla
+  - tracker: mlflow
+  - mode: train
+  - _self_
+
+# Stable run identifier reused by hydra run.dir, log file paths, and
+# tracker run names. Includes the chosen model and (when present) the
+# sweep-cell tag injected by tools/sweep.py so concurrent ablation
+# trials never collide and are easy to recognize in mlflow.
+run_id: ${now:%Y-%m-%d}_${now:%H-%M-%S}_${hydra:runtime.choices.model}_${oc.env:CELL_TAG,bare}
+
+# Reproducibility. `deterministic=true` is ~10-20% slower but produces
+# bitwise-identical runs (toggles torch.use_deterministic_algorithms).
+seed: 42
+deterministic: false
+
+device: null
+resume_from: null
+# Held-out validation fraction carved out of `data` at train time. 0 → no
+# val loader → trainer.validate() never runs → early stopping is inert.
+# Set to e.g. 0.02 together with trainer.early_stop_patience > 0 to enable.
+val_split: 0.02
+
+hydra:
+  run:
+    dir: ${root:outputs/runs/${run_id}}
+  job:
+    chdir: false

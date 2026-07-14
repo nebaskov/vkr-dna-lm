@@ -1,0 +1,21 @@
+# @package _global_
+# Baseline config for the `max_merge_ratio` ablation.
+#
+# max_merge_ratio caps the fraction of adjacent pairs the dDP selector may
+# merge at each hierarchy level (per-level keep ≈ 1 - max_merge_ratio).
+# Smaller ratio ⇒ more levels needed to hit target_tokens ⇒ slower
+# compression but finer-grained merges.
+#
+# Sweep is owned by configs/sweeps/max_merge_ratio.yaml. Baseline alone:
+#   uv run python main.py +experiment=ablation_max_merge_ratio
+
+defaults:
+  - override /model: recursive
+  - override /data: chm13
+  - override /mode: train
+
+# Plan calls for 15k iters per ablation cell (thesis sec:ablations-plan).
+# Note: ratio=0.15 takes ~13 merge levels vs 3 at ratio=0.50, so cell
+# wall-time varies even at fixed iters.
+trainer:
+  max_iters: 15000

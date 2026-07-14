@@ -1,0 +1,8 @@
+name: rc_context
+base_overrides:
+  - "+experiment=ablation_rc_context"
+axes:
+  collator.rc_aug_prob: [0.0, 0.5]
+  model.max_len: [512, 1024, 2048, 4096]
+seeds: [42]
+mode: cross

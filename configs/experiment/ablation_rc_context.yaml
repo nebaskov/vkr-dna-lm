@@ -1,0 +1,43 @@
+# @package _global_
+# Baseline config for the reverse-complement augmentation × context length
+# ablation.
+#
+# RC-aug flips each sequence with probability `collator.rc_aug_prob` before
+# encoding (Schiff 2024 -- Caduceus uses RC equivariance as an architectural
+# prior; we test the lighter data-augmentation variant).
+#
+# Compression is intentionally **off**: `data.seq_length` is pinned to
+# `model.max_len` (and `target_tokens` matches), so the tokenizer's
+# `_num_levels(seq_len) → 0` short-circuit fires and the model runs as a
+# plain bp transformer. This isolates the RC-aug × context-length
+# interaction from the compression-depth effect; `target_tokens` and
+# `max_merge_ratio` ablations cover compression separately. (Without the
+# `data.seq_length` override the dataset stays at 8192 bp and compression
+# silently varies with `max_len` ∈ {512..4096} → 16×..2× — entangling the
+# study.)
+#
+# Sweep is owned by configs/sweeps/rc_context.yaml. Baseline alone:
+#   uv run python main.py +experiment=ablation_rc_context
+
+defaults:
+  - override /model: recursive
+  - override /data: chm13
+  - override /mode: train
+
+collator:
+  rc_aug_prob: 0.0
+
+data:
+  seq_length: ${model.max_len}
+  stride: ${model.max_len}
+
+model:
+  max_len: 2048
+  tokenizer:
+    max_len: ${model.max_len}
+    target_tokens: ${model.max_len}
+
+# Plan calls for 15k iters per ablation cell (thesis sec:ablations-plan).
+# Eight cells (2 rc × 4 ctx) at 15k is ~30 GPU-hours.
+trainer:
+  max_iters: 15000

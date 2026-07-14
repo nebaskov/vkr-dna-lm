@@ -1,0 +1,23 @@
+# @package _global_
+# Baseline config for the MLM masking-ratio ablation.
+#
+# `collator.mask_prob` is wired into MLMCollator (the default 0.15 follows
+# Devlin 2019 -- BERT (devlin2019bert); lower ratios bias toward easier
+# denoising, higher ratios push the model toward span-level reasoning).
+# Threaded via `cfg.collator` + main.py's `OmegaConf.to_container(cfg.collator)`
+# pass-through to `model.collator(**kwargs)`.
+#
+# Sweep is owned by configs/sweeps/masking.yaml. Baseline alone:
+#   uv run python main.py +experiment=ablation_masking
+
+defaults:
+  - override /model: recursive
+  - override /data: chm13
+  - override /mode: train
+
+collator:
+  mask_prob: 0.15
+
+# Plan calls for 15k iters per ablation cell (thesis sec:ablations-plan).
+trainer:
+  max_iters: 15000

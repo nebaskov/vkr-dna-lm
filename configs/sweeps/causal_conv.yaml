@@ -1,0 +1,7 @@
+name: causal_conv
+base_overrides:
+  - "+experiment=ablation_causal_conv"
+axes:
+  model.tokenizer.use_causal_conv: [true, false]
+seeds: [42]
+mode: cross

@@ -1,0 +1,22 @@
+# @package _global_
+# Baseline config for the decoder-kind ablation (plan T1.4).
+#
+# `model.decoder_kind` selects the per-bp readout:
+#
+#   - "per_bp" (default): gather + offset-weighted blend of three span
+#     states (prev / self / next) — O(L · d_backbone) per call.
+#   - "cross_attn": single multi-head cross-attention layer with bp
+#     queries over the full span axis — O(L · T_comp · d_backbone). Note:
+#     causal decoding is not implemented for this variant (MLM only).
+#
+# Sweep is owned by configs/sweeps/decoder_kind.yaml. Baseline alone:
+#   uv run python main.py +experiment=ablation_decoder_kind
+
+defaults:
+  - override /model: recursive
+  - override /data: chm13
+  - override /mode: train
+
+# Plan calls for 15k iters per ablation cell (thesis sec:ablations-plan).
+trainer:
+  max_iters: 15000
